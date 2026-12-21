@@ -12,17 +12,17 @@ brew "tmux"                     # Tmux
 brew "fzf"                      # Fuzzy Finder
 brew "ripgrep"                  # Search tool
 brew "jq"                       # JSON processor
-brew "bottom"                   # Monitor
-brew "bat"                      # Syntax Highlighting
-brew "tree"                     # Directory viewer
+# brew "bottom"                   # Monitor
+# brew "bat"                      # Syntax Highlighting
+# brew "tree"                     # Directory viewer
 
 # --- Shell Tools ---
 brew "zsh"                      # Z shell
 brew "pure"                     # Pure theme
-brew "zsh-completions"          # Additional completions for zsh
-brew "zsh-autosuggestions"      # Fish-like autosuggestions
-brew "zsh-autocomplete"         # Real-time type-ahead completion
-brew "zsh-syntax-highlighting"  # Syntax highlighting for commands
+# brew "zsh-completions"          # Additional completions for zsh
+# brew "zsh-autosuggestions"      # Fish-like autosuggestions
+# brew "zsh-autocomplete"         # Real-time type-ahead completion
+# brew "zsh-syntax-highlighting"  # Syntax highlighting for commands
 
 # --- Development Tools ---
 brew "node"                     # NodeJS
@@ -32,10 +32,10 @@ brew "rbenv"                    # Ruby version manager
 brew "uv"                       # Python version manager
 
 # --- GUI Applications ---
-cask "alfred"                   # Productivity application
-cask "iterm2"                   # Terminal emulator
-cask "firefox"                  # Web browser
-cask "dbeaver-community"        # Database tool
+# cask "alfred"                   # Productivity application
+# cask "iterm2"                   # Terminal emulator
+# cask "firefox"                  # Web browser
+# cask "dbeaver-community"        # Database tool
 
 # --- Fonts ---
 cask "font-hack-nerd-font"      # Patched font with icons

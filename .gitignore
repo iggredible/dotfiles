@@ -5,3 +5,5 @@ tags
 .DS_Store
 .gitconfig.d/self
 *private*
+
+.vim/.flappy_best_score

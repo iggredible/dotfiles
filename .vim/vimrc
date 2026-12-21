@@ -2,3 +2,28 @@ let g:mapleader = "\<Space>"
 
 execute 'source ' .. expand('<sfile>:p:h') .. '/vimrc.core'
 execute 'source ' .. expand('<sfile>:p:h') .. '/vimrc.plugins'
+
+function! Reverse(type) abort
+  echomsg a:type
+  " Vim set '[ and '] to the region; reselect it and yank into register r
+  if a:type ==# 'line'
+    normal! '[V']"ry
+  elseif a:type ==# 'block'
+    execute "normal! `[\<C-V>`]\"ry"
+  else
+    normal! `[v`]"ry
+  endif
+
+  " transform and paste back over the same region
+  let @r = join(reverse(split(@r, '\zs')), '')
+  normal! gv"rp
+endfunction
+
+function! s:SetupReverse() abort
+  set operatorfunc=Reverse
+  return 'g@'
+endfunction
+
+nnoremap <expr> gz  <SID>SetupReverse()
+xnoremap <expr> gz  <SID>SetupReverse()
+nnoremap <expr> gzz <SID>SetupReverse() .. '_'

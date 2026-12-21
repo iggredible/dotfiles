@@ -44,14 +44,13 @@ call plug#begin('~/.vim/plugged')
   Plug 'junegunn/fzf.vim', { 'do': { -> deps#install('ripgrep') } }
 
   """ Editing
-  Plug 'inkarkat/vim-ReplaceWithRegister'
-  Plug 'tommcdo/vim-exchange'
+  Plug 'inkarkat/vim-ReplaceWithRegister' " REG + gr + motion
+  Plug 'tommcdo/vim-exchange' " cx + motion
   Plug 'machakann/vim-sandwich'
   Plug 'tomtom/tcomment_vim'
   Plug 'tpope/vim-endwise'
   Plug 'rstacruz/vim-closer'
   Plug 'ntpeters/vim-better-whitespace'
-  Plug 'iggredible/vim-operatorify'
 
   """ Window Management
   Plug 'simeji/winresizer'
@@ -65,44 +64,48 @@ call plug#begin('~/.vim/plugged')
   Plug 'tpope/vim-fugitive', { 'do': { -> deps#install('git') } }
   Plug 'mhinz/vim-signify'
 
-  """ External Tool Integrations
-  Plug 'tpope/vim-dotenv'
-  Plug 'christoomey/vim-tmux-navigator'
-  Plug 'preservim/vimux'
-  Plug 'bfrg/vim-jqplay', { 'do': { -> deps#install('jq') } }
-
   """ Language Support
   Plug 'pangloss/vim-javascript'
   Plug 'slim-template/vim-slim'
   Plug 'vim-ruby/vim-ruby', { 'for': 'ruby' }
 
+  """ Config
+  Plug 'iggredible/vim-operatorify'
+  Plug 'tpope/vim-dotenv'
+  Plug 'christoomey/vim-tmux-navigator'
+  Plug 'preservim/vimux'
+  Plug 'bfrg/vim-jqplay', { 'do': { -> deps#install('jq') } }
+
+  """ AI
+  Plug 'iggredible/vim-mcp'
+
   """ Ruby/Rails
-  if s:load('rails')
-    Plug 'tpope/vim-rails'
-    Plug 'tpope/vim-bundler'
-    Plug 'tpope/vim-dispatch'
-  endif
+  " if s:load('rails')
+  "   Plug 'tpope/vim-rails'
+  "   Plug 'tpope/vim-bundler'
+  "   Plug 'tpope/vim-dispatch'
+  " endif
 
   """ File manager
-  Plug 'preservim/nerdtree', { 'on': ['NERDTreeToggle', 'NERDTreeFind'] }
+  Plug 'preservim/nerdtree'
   Plug 'ryanoasis/vim-devicons'
   Plug 'tiagofumo/vim-nerdtree-syntax-highlight'
 
   """ DB
-  if s:load('db')
-    Plug 'tpope/vim-dadbod'
-    Plug 'kristijanhusak/vim-dadbod-ui'
-  endif
+  " if s:load('db')
+  "   Plug 'tpope/vim-dadbod'
+  "   Plug 'kristijanhusak/vim-dadbod-ui'
+  " endif
 
   """ LSP
-  if s:load('lsp')
-    Plug 'prabirshrestha/vim-lsp'
-
-    " Autocompletions (must load before vim-lsp-settings)
-    Plug 'prabirshrestha/asyncomplete.vim'
-    Plug 'prabirshrestha/asyncomplete-lsp.vim'
-
-    Plug 'mattn/vim-lsp-settings'
-  endif
+  " if s:load('lsp')
+  "   Plug 'prabirshrestha/vim-lsp'
+  "
+  "   " Autocompletions (must load before vim-lsp-settings)
+  "   Plug 'prabirshrestha/asyncomplete.vim'
+  "   Plug 'prabirshrestha/asyncomplete-lsp.vim'
+  "
+  "   Plug 'mattn/vim-lsp-settings'
+  " endif
 
 call plug#end()

@@ -18,3 +18,12 @@ unsetopt nullglob
 
 # Load last.zsh last
 [ -f ~/.zsh/last.zsh ] && source ~/.zsh/last.zsh
+export PATH="$HOME/.local/bin:$PATH"
+
+# bun completions
+[ -s "/Users/iirianto/.bun/_bun" ] && source "/Users/iirianto/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+eval "$(mise activate zsh)"

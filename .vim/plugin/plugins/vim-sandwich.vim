@@ -1,10 +1,8 @@
 if !has_key(g:plugs, expand('<sfile>:t:r')) | finish | endif
 
-if exists('g:sandwich#default_recipes')
-  let g:sandwich#recipes = deepcopy(g:sandwich#default_recipes)
-else
-  let g:sandwich#recipes = []
-endif
+" Reference the autoload variable directly: exists() does not trigger
+" autoloading, so an exists() guard here would silently drop the defaults.
+let g:sandwich#recipes = deepcopy(g:sandwich#default_recipes)
 
 " Add spaces inside brackets when using {, [, or (
 " Source: https://github.com/machakann/vim-sandwich/wiki/Bracket-with-spaces
@@ -17,9 +15,8 @@ let g:sandwich#recipes += [
       \   {'buns': ['(\s*', '\s*)'],   'nesting': 1, 'regex': 1, 'match_syntax': 1, 'kind': ['delete', 'replace', 'textobj'], 'action': ['delete'], 'input': ['(']},
       \ ]
 
-" Create a custom method for ruby
+" Ruby / JavaScript recipes
 " https://evantravers.com/articles/2019/08/27/adding-ruby-and-elixir-mappings-for-vim-sandwich/
-" example: on the text `args`, press saiwm, then type `some_method`<CR>
 let g:sandwich#recipes += [
       \   {
       \     'buns'        : 'SandwichRubyMethodInput()',
@@ -47,14 +44,6 @@ let g:sandwich#recipes += [
       \     'nesting'     : 1,
       \   },
       \   {
-      \     'buns'        : ['${', '}'],
-      \     'filetype'    : ['javascript', 'javascriptreact'],
-      \     'kind'        : ['add', 'replace'],
-      \     'action'      : ['add'],
-      \     'input'       : ['s'],
-      \     'nesting'     : 1,
-      \   },
-      \   {
       \     'buns'        : 'SandwichRubyArrayInput()',
       \     'filetype'    : ['ruby'],
       \     'kind'        : ['add', 'replace'],
@@ -65,23 +54,18 @@ let g:sandwich#recipes += [
       \   },
       \ ]
 
+" Wrap in a method definition
+" example: on the text `args`, press saiwm, then type `some_method`<CR>
 function! SandwichRubyMethodInput() abort
-  let s:MethodLast = input('Method: ')
-  if s:MethodLast !=# ''
-    let struct = 'def ' . s:MethodLast . '('
-  else
-    throw 'OperatorSandwichCancel'
-  endif
-  return [struct, ")\rend"]
+  let name = input('Method: ')
+  if name ==# '' | throw 'OperatorSandwichCancel' | endif
+  return ['def ' . name . '(', ")\rend"]
 endfunction
 
-" enters w, or i, or whatever
+" Wrap in a percent literal: enter w, i, or whatever
+" example: on the text `a b c`, press saa, then type `w`<CR> -> %w(a b c)
 function! SandwichRubyArrayInput() abort
-  let s:ArrayLast = input('Array type: ')
-  if s:ArrayLast !=# ''
-    let struct = '%' . s:ArrayLast . '('
-  else
-    throw 'OperatorSandwichCancel'
-  endif
-  return [struct, ')']
+  let type = input('Array type: ')
+  if type ==# '' | throw 'OperatorSandwichCancel' | endif
+  return ['%' . type . '(', ')']
 endfunction
