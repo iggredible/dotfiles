@@ -24,5 +24,18 @@
     }
   },
   "editorMode": "vim",
-  "agentPushNotifEnabled": true
+  "agentPushNotifEnabled": true,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/skills/iggybot/scripts/push-gate.sh"
+          }
+        ]
+      }
+    ]
+  }
 }
