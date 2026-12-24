@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feature name PRD</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f0f8);--soft:light-dark(#4a5a6e,#a9b9ca);--line:light-dark(#d3dde6,#2a3b50);--sky:light-dark(#4fb3e8,#14506f);--tint:light-dark(#e6f4fc,#12263a);--hot:light-dark(#b34700,#ff9a52)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header{background:var(--sky);padding:36px 0}
+.w{max-width:760px;margin:auto;padding-inline:20px}
+h1{font-size:38px;line-height:1.1;margin:0 0 10px}h2{font-size:21px;margin:0 0 6px}
+p{margin:0 0 8px}ul{margin:0;padding-left:1.2em}li{margin:.35em 0}
+#status{font-size:14px;margin:0}.todo{color:var(--soft)}
+main{padding-block:16px 80px}
+section{padding:16px;margin-inline:-16px;border-radius:12px}
+#open{background:var(--tint)}
+.ac{list-style:none;padding:0}.ac li{display:grid;grid-template-columns:56px 1fr;margin:0;padding:9px 0;border-top:1px solid var(--line)}.ac b{color:var(--hot)}
+.changed{outline:3px solid var(--sky)}
+#live{position:fixed;bottom:0;left:0;right:0;margin:0;padding:8px 20px;background:var(--ink);color:var(--bg);font-size:14px;text-align:center}
+#live:empty{display:none}
+@media print{#live{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w" id="top">
+<h1>Feature name</h1>
+<p>One sentence on what it does and for whom.</p>
+<p id="status">Draft</p>
+</div></header>
+<main class="w" id="prd">
+<section id="open"><h2>Still open</h2>
+<ul><li>Everything below. The interview is just starting.</li></ul></section>
+<section id="problem"><h2>Problem</h2>
+<p class="todo">Not answered yet</p></section>
+<section id="goals"><h2>Goals</h2>
+<p class="todo">Not answered yet</p></section>
+<section id="non-goals"><h2>Not doing</h2>
+<p class="todo">Not answered yet</p></section>
+<section id="stories"><h2>User stories</h2>
+<p class="todo">Not answered yet</p></section>
+<section id="done"><h2>Done when</h2>
+<!-- <ul class="ac"><li><b>AC1</b><span>...</span></li></ul> -->
+<p class="todo">Not answered yet</p></section>
+</main>
+<p id="live" role="status"></p>
+<script>
+// Live view: re-reads this file every second and swaps in what changed.
+if (location.protocol === 'file:') setTimeout(() => location.reload(), 2000);
+else if (['127.0.0.1', 'localhost'].includes(location.hostname)) {
+  const $ = id => document.getElementById(id), live = $('live');
+  const name = s => s.querySelector('h2')?.textContent || s.id;
+  let last = '';
+  const tick = async () => {
+    try {
+      const text = await (await fetch(location.href, {cache: 'no-store'})).text();
+      if (text !== last && text.includes('</html>')) {
+        const next = new DOMParser().parseFromString(text, 'text/html');
+        const old = new Map([...$('prd').children].map(s => [s.id, s]));
+        const fresh = [...next.getElementById('prd').children];
+        const changed = fresh.filter(s => old.get(s.id)?.innerHTML !== s.innerHTML);
+        const gone = [...old.values()].filter(s => !fresh.some(f => f.id === s.id));
+        const head = $('top').innerHTML !== next.getElementById('top').innerHTML;
+        if (changed.length || gone.length || head) {
+          changed.forEach(s => s.classList.add('changed'));
+          $('prd').replaceChildren(...fresh);
+          $('top').innerHTML = next.getElementById('top').innerHTML;
+          document.title = next.title;
+          live.textContent = [changed.length && 'Updated: ' + changed.map(name).join(', '),
+            gone.length && 'Removed: ' + gone.map(name).join(', ')].filter(Boolean).join('. ') || 'Updated: title or status';
+          const first = changed[0];
+          if (first) { const r = first.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) first.scrollIntoView({block: 'center'}); }
+        } 
+        last = text;
+      }
+      if (live.textContent.startsWith('Live view')) live.textContent = '';
+    } catch { live.textContent = 'Live view disconnected. The file is safe.'; }
+    setTimeout(tick, 1000);
+  };
+  tick();
+}
+</script>
+</body>
+</html>
