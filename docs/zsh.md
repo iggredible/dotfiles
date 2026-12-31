@@ -1,9 +1,9 @@
 # Zsh
 
-Clean up `~/.zshrc` and `~/.zsh/`.
+Clean up `~/.zshrc` and `~/.zsh`. Leave off the trailing slash on `~/.zsh`: if it is already a symlink, this removes only the link.
 ```
-rm ~/.zshrc
-rm -r ~/.zsh/
+rm -f ~/.zshrc
+rm -rf ~/.zsh
 ```
 
 Create symlinks from your home directory to the files in this repository:
@@ -14,23 +14,33 @@ ln -sf ~/Projects/dotfiles/.zshrc ~/.zshrc
 ln -sf ~/Projects/dotfiles/.zsh ~
 ```
 
-Verify that the zsh files are symlinked:
+Verify that both are symlinked. Each line should end with `-> .../Projects/dotfiles/...`:
 ```
-ls -la ~/.zshrc
-ls -la ~/Projects/dotfiles/.zsh
-ls -la ~/.zsh/
+ls -ld ~/.zshrc ~/.zsh
 ```
+
+If `~/.zsh` is missing, `.zshrc` skips it without an error and you get the default zsh prompt.
 
 Source the new configuration (you can also restart your terminal):
 ```bash
 source ~/.zshrc
 ```
 
+## Prompt
 
-Note: Brewfile installs pure, to use it ([source](https://github.com/sindresorhus/pure?tab=readme-ov-file#getting-started)):
+The prompt is [Starship](https://starship.rs), installed through the `Brewfile` and loaded by `.zsh/starship.zsh`.
 
+Symlink its config:
+
+```bash
+mkdir -p ~/.config
+ln -sf ~/Projects/dotfiles/.config/starship.toml ~/.config/starship.toml
 ```
-# .zshrc
-autoload -U promptinit; promptinit
-prompt pure
+
+Reload the shell:
+
+```bash
+exec zsh
 ```
+
+The config is based on Starship's [pure preset](https://starship.rs/presets/pure-preset), plus the Ruby and Node versions, which only show inside Ruby and Node projects.
