@@ -26,14 +26,12 @@ Claude automatically uses these specialized agents based on context:
 - **tester** - Runs and fixes tests after code changes
 - **reviewer** - Reviews code quality and security
 - **debugger** - Investigates errors and root causes
-- **committer** - Creates well-formatted commits and manages git history
 
 Explicit Usage:
 ```bash
 > Use the tester subagent to fix failing tests
 > Ask the reviewer subagent to check my recent changes
 > Have the debugger subagent investigate this stack trace
-> Use the committer agent to organize changes into logical commits
 ```
 
 Automatic Invocation:
@@ -43,9 +41,6 @@ Automatic Invocation:
 
 > [Claude makes code changes]
 # → tester proactively runs tests
-
-> [Claude completes a feature]
-# → committer suggests creating a commit
 ```
 
 ---
