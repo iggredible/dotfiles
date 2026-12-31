@@ -1,7 +1,3 @@
-# zsh-autocomplete
-source $HOMEBREW_PREFIX/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
-
-# pure theme
-autoload -U promptinit; promptinit
-prompt pure # pure
+# Homebrew
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 fpath+=("$(brew --prefix)/share/zsh/site-functions")

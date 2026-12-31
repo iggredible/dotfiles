@@ -1,2 +1,0 @@
-bindkey '^]' autosuggest-accept
-

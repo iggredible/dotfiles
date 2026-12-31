@@ -18,6 +18,7 @@ brew "jq"                       # JSON processor
 
 # --- Shell Tools ---
 brew "zsh"                      # Z shell
+brew "starship"                 # Starship theme
 # brew "pure"                     # Pure theme
 # brew "zsh-completions"          # Additional completions for zsh
 # brew "zsh-autosuggestions"      # Fish-like autosuggestions
