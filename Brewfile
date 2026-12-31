@@ -18,17 +18,18 @@ brew "jq"                       # JSON processor
 
 # --- Shell Tools ---
 brew "zsh"                      # Z shell
-brew "pure"                     # Pure theme
+# brew "pure"                     # Pure theme
 # brew "zsh-completions"          # Additional completions for zsh
 # brew "zsh-autosuggestions"      # Fish-like autosuggestions
 # brew "zsh-autocomplete"         # Real-time type-ahead completion
 # brew "zsh-syntax-highlighting"  # Syntax highlighting for commands
 
 # --- Development Tools ---
-brew "node"                     # NodeJS
-brew "nvm"                      # Node version manager
-brew "ruby"                     # Ruby
-brew "rbenv"                    # Ruby version manager
+# brew "node"                     # NodeJS
+# brew "nvm"                      # Node version manager
+# brew "ruby"                     # Ruby
+# brew "rbenv"                    # Ruby version manager
+brew "mise" 			# Ruby / Node version manager
 brew "uv"                       # Python version manager
 
 # --- GUI Applications ---
